@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 5 Finger Gospel - Share the Good News</title>
+  <meta name="description" content="Learn the 5 Finger Gospel - a simple, powerful way to share the story of Jesus. Inspired by Circuit Riders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #FFD700;
+      --gold-light: #FFE44D;
+      --gold-dark: #C5A000;
+      --yellow: #FFC107;
+      --yellow-light: #FFF3CD;
+      --white: #FFFFFF;
+      --cream: #FFFDF5;
+      --warm-white: #FFF8E7;
+      --dark: #2D1B00;
+      --dark-soft: #5C4033;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ───── Global Animated Background ───── */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ───── Custom Cursor Glow ───── */
+    .cursor-glow {
+      position: fixed;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+
+    /* ───── HERO ───── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #0a0500 0%, #1a0a00 25%, #2D1B00 50%, #4a2800 75%, #1a0a00 100%);
+      background-size: 400% 400%;
+      animation: heroGradient 15s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes heroGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Animated light rays */
+    .hero-rays {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 200%; height: 200%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .ray {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 2px;
+      height: 50%;
+      transform-origin: bottom center;
+      background: linear-gradient(to top, transparent, rgba(255,215,0,0.15));
+      animation: rayRotate 20s linear infinite;
+    }
+
+    @keyframes rayRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,215,0,0.2), transparent 70%);
+      animation: orbFloat 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      33% { transform: translate(30px, -20px) scale(1.1); opacity: 0.6; }
+      66% { transform: translate(-20px, 15px) scale(0.9); opacity: 0.4; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(255,215,0,0.1);
+      border: 1px solid rgba(255,215,0,0.25);
+      border-radius: 50px;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeSlideDown 1s ease 0.3s forwards;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: heroTitleReveal 1.2s ease 0.6s forwards;
+    }
+
+    @keyframes heroTitleReveal {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); letter-spacing: 5px; }
+      to { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0; }
+    }
+
+    .hero h1 .gold {
+      background: linear-gradient(135deg, var(--gold), #fff, var(--gold));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerText 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease 1s forwards;
+    }
+
+    .hero-verse {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeSlideUp 1s ease 1.3s forwards;
+      position: relative;
+    }
+
+    .hero-verse::before, .hero-verse::after {
+      content: '"';
+      font-size: 3rem;
+      color: rgba(255,215,0,0.2);
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-verse::before { top: -20px; left: -10px; }
+    .hero-verse::after { content: '"'; bottom: -30px; right: -10px; }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1.1rem 2.8rem;
+      background: linear-gradient(135deg, var(--gold), var(--yellow), var(--gold));
+      background-size: 200% auto;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 30px rgba(255,215,0,0.4), 0 0 60px rgba(255,215,0,0.15);
+      opacity: 0;
+      animation: fadeSlideUp 1s ease 1.6s forwards, ctaShimmer 3s ease-in-out infinite 2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .hero-cta:hover::before { left: 100%; }
+
+    .hero-cta:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 40px rgba(255,215,0,0.6), 0 0 80px rgba(255,215,0,0.2);
+    }
+
+    @keyframes ctaShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .cta-hand {
+      display: inline-block;
+      animation: waveHand 2s ease-in-out infinite;
+      font-size: 1.3rem;
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(20deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(20deg); }
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      opacity: 0;
+      animation: fadeIn 1s ease 2.5s forwards;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 28px; height: 48px;
+      border: 2px solid rgba(255,215,0,0.4);
+      border-radius: 25px;
+      position: relative;
+    }
+
+    .scroll-indicator span::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: 50%;
+      transform: translateX(-50%);
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: scrollDot 2s infinite;
+    }
+
+    @keyframes scrollDot {
+      0% { top: 8px; opacity: 1; }
+      100% { top: 28px; opacity: 0; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ───── Verse Marquee ───── */
+    .verses-section {
+      padding: 3rem 0;
+      background: linear-gradient(135deg, var(--gold), var(--yellow));
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .verses-marquee {
+      display: flex;
+      gap: 4rem;
+      animation: marquee 60s linear infinite;
+      white-space: nowrap;
+    }
+
+    .verse-item {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      font-style: italic;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ───── Sections ───── */
+    section { position: relative; z-index: 1; }
+
+    .section-header {
+      text-align: center;
+      padding: 5rem 2rem 2rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      font-size: 1.1rem;
+      color: var(--dark-soft);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ───── 3D Hand Section ───── */
+    .hand-section {
+      padding: 2rem 2rem 5rem;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+    }
+
+    .hand-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hand-instruction {
+      text-align: center;
+      font-size: 1rem;
+      color: var(--dark-soft);
+      font-weight: 500;
+    }
+
+    .hand-instruction .bouncing-arrow {
+      display: inline-block;
+      animation: bounceDown 1.5s ease-in-out infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* 3D Hand with Fingers */
+    .hand-3d {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+    }
+
+    .hand-visual {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      padding: 2rem 0;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+    }
+
+    .finger-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .finger-btn:hover {
+      transform: translateY(-15px) scale(1.05);
+    }
+
+    .finger-btn.active {
+      transform: translateY(-20px) scale(1.08);
+    }
+
+    .finger-shape {
+      width: 56px;
+      border-radius: 28px 28px 8px 8px;
+      background: linear-gradient(180deg, #FFE082, #FFD54F, #FFC107);
+      border: 3px solid var(--gold-dark);
+      position: relative;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 15px rgba(255,193,7,0.3), inset 0 2px 6px rgba(255,255,255,0.4);
+    }
+
+    .finger-btn:nth-child(1) .finger-shape { height: 100px; }
+    .finger-btn:nth-child(2) .finger-shape { height: 130px; }
+    .finger-btn:nth-child(3) .finger-shape { height: 145px; }
+    .finger-btn:nth-child(4) .finger-shape { height: 130px; }
+    .finger-btn:nth-child(5) .finger-shape { height: 85px; }
+
+    .finger-btn.active .finger-shape {
+      background: linear-gradient(180deg, var(--gold), #FFF176, var(--gold));
+      box-shadow: 0 0 30px rgba(255,215,0,0.6), 0 0 60px rgba(255,215,0,0.3), inset 0 2px 6px rgba(255,255,255,0.5);
+      border-color: #fff;
+    }
+
+    .finger-btn:hover .finger-shape {
+      box-shadow: 0 0 20px rgba(255,215,0,0.4), 0 8px 20px rgba(255,193,7,0.3);
+    }
+
+    .finger-glow {
+      position: absolute;
+      top: -10px; left: -10px;
+      right: -10px; bottom: -10px;
+      border-radius: 35px 35px 15px 15px;
+      background: radial-gradient(ellipse, rgba(255,215,0,0.4), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+
+    .finger-btn.active .finger-glow { opacity: 1; animation: fingerPulse 2s ease-in-out infinite; }
+
+    @keyframes fingerPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .finger-icon {
+      font-size: 1.5rem;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+      z-index: 2;
+    }
+
+    .finger-label-text {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--dark-soft);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    .finger-btn.active .finger-label-text { color: var(--gold-dark); }
+
+    .palm-base {
+      height: 60px;
+      background: linear-gradient(180deg, #FFD54F, #FFC107, #FFB300);
+      border-radius: 0 0 40px 40px;
+      margin: -10px 3px 0;
+      border: 3px solid var(--gold-dark);
+      border-top: none;
+      box-shadow: 0 8px 20px rgba(255,193,7,0.3);
+      position: relative;
+    }
+
+    .finger-number-badge {
+      position: absolute;
+      top: 10px; left: 50%;
+      transform: translateX(-50%);
+      width: 24px; height: 24px;
+      background: var(--dark);
+      color: var(--gold);
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: all 0.3s;
+    }
+
+    .finger-btn.active .finger-number-badge {
+      background: var(--white);
+      color: var(--dark);
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    /* Progress bar */
+    .gospel-progress {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 1rem;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255,215,0,0.15);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--yellow), var(--gold));
+      background-size: 200% auto;
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: progressShimmer 2s linear infinite;
+    }
+
+    @keyframes progressShimmer {
+      from { background-position: 0% center; }
+      to { background-position: 200% center; }
+    }
+
+    .progress-text {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--dark-soft);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* ───── Finger Cards (Detail) ───── */
+    .finger-details {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .finger-card {
+      display: none;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 60px rgba(0,0,0,0.08);
+      border: 2px solid rgba(255,215,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finger-card.active {
+      display: block;
+      animation: cardReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .finger-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--yellow), var(--gold));
+      background-size: 200% auto;
+      animation: progressShimmer 3s linear infinite;
+    }
+
+    .finger-card::after {
+      content: '';
+      position: absolute;
+      top: -50%; right: -50%;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle, rgba(255,215,0,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--gold), var(--yellow));
+      color: var(--dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+      flex-shrink: 0;
+    }
+
+    .card-titles .card-finger-name {
+      font-size: 0.8rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .card-titles .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .card-body p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--dark-soft);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .verse-block {
+      background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(255,193,7,0.06));
+      border-left: 4px solid var(--gold);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 16px 16px 0;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .verse-block:hover {
+      background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,193,7,0.12));
+      transform: translateX(4px);
+    }
+
+    .verse-block p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--dark);
+      margin-bottom: 0.5rem !important;
+    }
+
+    .verse-block cite {
+      font-style: normal;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .card-nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .card-nav button {
+      padding: 0.7rem 1.4rem;
+      border: 2px solid var(--gold);
+      background: transparent;
+      color: var(--dark);
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-nav button::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+      transition: left 0.4s;
+    }
+
+    .card-nav button:hover::before { left: 100%; }
+
+    .card-nav button:hover {
+      background: var(--gold);
+      color: var(--dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+    }
+
+    .card-nav .primary-nav {
+      background: linear-gradient(135deg, var(--gold), var(--yellow));
+      border-color: var(--gold);
+    }
+
+    /* ───── Salvation Section ───── */
+    .salvation-section {
+      padding: 5rem 2rem;
+      background: var(--warm-white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .salvation-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .salvation-card {
+      max-width: 720px;
+      margin: 2rem auto;
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      box-shadow: 0 12px 60px rgba(0,0,0,0.07);
+      border: 2px solid rgba(255,215,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .salvation-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at top center, rgba(255,215,0,0.04) 0%, transparent 70%);
+    }
+
+    .salvation-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .salvation-steps {
+      text-align: left;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .salvation-step {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.5s ease;
+    }
+
+    .salvation-step.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .step-icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--yellow));
+      color: var(--dark);
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(255,215,0,0.3);
+      position: relative;
+    }
+
+    .step-icon::after {
+      content: '';
+      position: absolute;
+      top: -3px; left: -3px;
+      right: -3px; bottom: -3px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,215,0,0.3);
+      animation: stepRing 2s ease-in-out infinite;
+    }
+
+    @keyframes stepRing {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.15); opacity: 0; }
+    }
+
+    .step-content h4 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+
+    .step-content p {
+      color: var(--dark-soft);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .step-content em {
+      color: var(--gold-dark);
+      font-size: 0.9rem;
+    }
+
+    .prayer-box {
+      background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(255,193,7,0.03));
+      border: 2px solid rgba(255,215,0,0.2);
+      border-radius: 20px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prayer-box::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .prayer-box:hover::before { opacity: 0.3; }
+
+    .prayer-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .prayer-box p {
+      font-style: italic;
+      color: var(--dark-soft);
+      line-height: 1.9;
+      font-size: 1.02rem;
+    }
+
+    .pray-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1.1rem 2.8rem;
+      background: linear-gradient(135deg, var(--gold), var(--yellow));
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 25px rgba(255,215,0,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pray-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: btnShine 3s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0% { left: -100%; }
+      50% { left: 100%; }
+      100% { left: 100%; }
+    }
+
+    .pray-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 8px 35px rgba(255,215,0,0.5);
+    }
+
+    /* ───── Celebration Modal ───── */
+    .celebration-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .celebration-overlay.active { display: flex; }
+
+    .celebration-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 3rem;
+      max-width: 580px;
+      text-align: center;
+      animation: celebPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .celebration-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at top, rgba(255,215,0,0.12) 0%, transparent 60%);
+    }
+
+    @keyframes celebPop {
+      from { transform: scale(0.5) translateY(50px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .celeb-emoji {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      animation: celebEmoji 1s ease;
+      position: relative;
+    }
+
+    @keyframes celebEmoji {
+      0% { transform: scale(0) rotate(-45deg); }
+      50% { transform: scale(1.3) rotate(10deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    .celebration-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .celebration-card p {
+      color: var(--dark-soft);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .verse-highlight {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold-dark) !important;
+      font-size: 1.05rem;
+      background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,193,7,0.05));
+      border-radius: 12px;
+      padding: 1rem;
+      display: block;
+    }
+
+    .close-celebration {
+      margin-top: 1.5rem;
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, var(--gold), var(--yellow));
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--dark);
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .close-celebration:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+    }
+
+    /* ───── Next Steps ───── */
+    .next-steps-section {
+      padding: 5rem 2rem;
+      background: var(--cream);
+    }
+
+    .steps-grid {
+      max-width: 1000px;
+      margin: 2rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .next-step-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(255,215,0,0.12);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .next-step-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at top, rgba(255,215,0,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .next-step-card:hover::before { opacity: 1; }
+
+    .next-step-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(255,215,0,0.15);
+      border-color: var(--gold);
+    }
+
+    .next-step-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,193,7,0.08));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      font-size: 1.6rem;
+      transition: all 0.3s;
+    }
+
+    .next-step-card:hover .next-step-icon {
+      transform: scale(1.1) rotate(5deg);
+      background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,193,7,0.15));
+    }
+
+    .next-step-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .next-step-card p {
+      color: var(--dark-soft);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    /* ───── QR Section ───── */
+    .qr-section {
+      padding: 5rem 2rem;
+      background: var(--warm-white);
+      text-align: center;
+    }
+
+    .qr-card {
+      display: inline-block;
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+      border: 2px solid rgba(255,215,0,0.15);
+      transition: all 0.3s;
+    }
+
+    .qr-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 50px rgba(255,215,0,0.15);
+    }
+
+    .qr-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .qr-card p {
+      color: var(--dark-soft);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    #qr-code-img {
+      width: 200px; height: 200px;
+      border-radius: 12px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(255,215,0,0.2);
+    }
+
+    .share-url {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      margin-top: 0.8rem;
+      padding: 0.5rem 1.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--yellow));
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--dark);
+      transition: all 0.3s;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,215,0,0.3);
+    }
+
+    /* ───── Footer ───── */
+    footer {
+      background: linear-gradient(135deg, #1a0a00, #2D1B00);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 3rem 2rem;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    footer p { margin-bottom: 0.5rem; font-size: 0.9rem; }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    footer a:hover { opacity: 0.8; }
+
+    .footer-verse {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(255,215,0,0.6);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ───── Confetti Canvas ───── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1001;
+    }
+
+    /* ───── Scroll-triggered Animations ───── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger children animations */
+    .stagger-children .reveal { transition-delay: calc(var(--i, 0) * 0.15s); }
+
+    /* ───── Responsive ───── */
+    @media (max-width: 768px) {
+      .finger-shape { width: 46px; }
+      .finger-btn:nth-child(1) .finger-shape { height: 75px; }
+      .finger-btn:nth-child(2) .finger-shape { height: 100px; }
+      .finger-btn:nth-child(3) .finger-shape { height: 110px; }
+      .finger-btn:nth-child(4) .finger-shape { height: 100px; }
+      .finger-btn:nth-child(5) .finger-shape { height: 65px; }
+      .finger-card { padding: 1.8rem; }
+      .salvation-card { padding: 2rem; }
+      .celebration-card { padding: 2rem; }
+      .hand-visual { gap: 4px; }
+    }
+
+    @media (max-width: 480px) {
+      .finger-shape { width: 40px; }
+      .finger-btn:nth-child(1) .finger-shape { height: 60px; }
+      .finger-btn:nth-child(2) .finger-shape { height: 80px; }
+      .finger-btn:nth-child(3) .finger-shape { height: 90px; }
+      .finger-btn:nth-child(4) .finger-shape { height: 80px; }
+      .finger-btn:nth-child(5) .finger-shape { height: 50px; }
+      .finger-icon { font-size: 1.2rem; }
+      .finger-label-text { font-size: 0.65rem; }
+      .palm-base { height: 45px; }
+      .hand-visual { gap: 3px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor Glow Follow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Floating Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="home">
+    <!-- Animated light rays -->
+    <div class="hero-rays" id="heroRays"></div>
+
+    <!-- Floating orbs -->
+    <div class="hero-orb" style="width:200px;height:200px;top:10%;left:10%;animation-delay:0s;"></div>
+    <div class="hero-orb" style="width:150px;height:150px;top:60%;right:10%;animation-delay:2s;"></div>
+    <div class="hero-orb" style="width:100px;height:100px;bottom:20%;left:30%;animation-delay:4s;"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Inspired by Circuit Riders</div>
+      <h1>The <span class="gold">5 Finger</span> Gospel</h1>
+      <p class="hero-subtitle">
+        Everything you need to know about Jesus — right in the palm of your hand.<br/>
+        A simple, unforgettable way to share the greatest story ever told.
+      </p>
+      <p class="hero-verse">
+        For God so loved the world that He gave His one and only Son, that whoever
+        believes in Him shall not perish but have eternal life. — John 3:16
+      </p>
+      <a href="#hand" class="hero-cta">
+        Open Your Hand <span class="cta-hand">&#9995;</span>
+      </a>
+    </div>
+    <div class="scroll-indicator"><span></span></div>
+  </section>
+
+  <!-- ═══════════ SCROLLING VERSES ═══════════ -->
+  <div class="verses-section">
+    <div class="verses-marquee" id="marquee">
+      <span class="verse-item">"I am the way, the truth, and the life." — John 14:6</span>
+      <span class="verse-item">"By grace you have been saved through faith." — Ephesians 2:8</span>
+      <span class="verse-item">"The Lord is my shepherd; I shall not want." — Psalm 23:1</span>
+      <span class="verse-item">"I can do all things through Christ who strengthens me." — Philippians 4:13</span>
+      <span class="verse-item">"Come to me, all who are weary, and I will give you rest." — Matthew 11:28</span>
+      <span class="verse-item">"For I know the plans I have for you, declares the Lord." — Jeremiah 29:11</span>
+      <span class="verse-item">"Be strong and courageous. Do not be afraid." — Joshua 1:9</span>
+      <span class="verse-item">"Nothing can separate us from the love of God." — Romans 8:39</span>
+      <span class="verse-item">"I am the way, the truth, and the life." — John 14:6</span>
+      <span class="verse-item">"By grace you have been saved through faith." — Ephesians 2:8</span>
+      <span class="verse-item">"The Lord is my shepherd; I shall not want." — Psalm 23:1</span>
+      <span class="verse-item">"I can do all things through Christ who strengthens me." — Philippians 4:13</span>
+      <span class="verse-item">"Come to me, all who are weary, and I will give you rest." — Matthew 11:28</span>
+      <span class="verse-item">"For I know the plans I have for you, declares the Lord." — Jeremiah 29:11</span>
+      <span class="verse-item">"Be strong and courageous. Do not be afraid." — Joshua 1:9</span>
+      <span class="verse-item">"Nothing can separate us from the love of God." — Romans 8:39</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ 5 FINGER INTERACTIVE ═══════════ -->
+  <section class="hand-section" id="hand">
+    <div class="section-header reveal">
+      <h2>The Gospel in Your Hand</h2>
+      <p>Each finger tells part of the story of Jesus. Tap a finger to discover the truth that can change your life forever.</p>
+    </div>
+
+    <div class="hand-container">
+      <p class="hand-instruction">
+        <span class="bouncing-arrow">&#11015;</span> Tap a finger to begin <span class="bouncing-arrow">&#11015;</span>
+      </p>
+
+      <!-- 3D HAND -->
+      <div class="hand-3d reveal-scale">
+        <div class="hand-visual">
+          <!-- Thumb -->
+          <div class="finger-btn" data-finger="1" onclick="showFinger(1)">
+            <div class="finger-shape">
+              <div class="finger-glow"></div>
+              <span class="finger-icon">&#128118;</span>
+              <div class="finger-number-badge">1</div>
+            </div>
+            <span class="finger-label-text">Birth</span>
+          </div>
+          <!-- Index -->
+          <div class="finger-btn" data-finger="2" onclick="showFinger(2)">
+            <div class="finger-shape">
+              <div class="finger-glow"></div>
+              <span class="finger-icon">&#10084;&#65039;</span>
+              <div class="finger-number-badge">2</div>
+            </div>
+            <span class="finger-label-text">Life</span>
+          </div>
+          <!-- Middle -->
+          <div class="finger-btn" data-finger="3" onclick="showFinger(3)">
+            <div class="finger-shape">
+              <div class="finger-glow"></div>
+              <span class="finger-icon">&#10013;&#65039;</span>
+              <div class="finger-number-badge">3</div>
+            </div>
+            <span class="finger-label-text">Death</span>
+          </div>
+          <!-- Ring -->
+          <div class="finger-btn" data-finger="4" onclick="showFinger(4)">
+            <div class="finger-shape">
+              <div class="finger-glow"></div>
+              <span class="finger-icon">&#127775;</span>
+              <div class="finger-number-badge">4</div>
+            </div>
+            <span class="finger-label-text">Risen</span>
+          </div>
+          <!-- Pinky -->
+          <div class="finger-btn" data-finger="5" onclick="showFinger(5)">
+            <div class="finger-shape">
+              <div class="finger-glow"></div>
+              <span class="finger-icon">&#9729;&#65039;</span>
+              <div class="finger-number-badge">5</div>
+            </div>
+            <span class="finger-label-text">Return</span>
+          </div>
+        </div>
+        <!-- Palm Base -->
+        <div class="palm-base"></div>
+      </div>
+
+      <!-- Progress -->
+      <div class="gospel-progress reveal">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text" id="progressText">Tap a finger to start your journey</p>
+      </div>
+
+      <!-- Detail Cards -->
+      <div class="finger-details">
+
+        <!-- 1: THUMB — BIRTH -->
+        <div class="finger-card" id="card-1">
+          <div class="card-header">
+            <div class="card-number">1</div>
+            <div class="card-titles">
+              <div class="card-finger-name">Thumb — His Beginning</div>
+              <h3 class="card-title">Jesus Was Born</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <p>
+              Over 2,000 years ago, God stepped into human history. Jesus was born in Bethlehem to a virgin named Mary — fulfilling ancient prophecies written hundreds of years before. The Creator of the universe became a baby, entering into our broken world because He loved us too much to stay away.
+            </p>
+            <div class="verse-block">
+              <p>"For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."</p>
+              <cite>— Isaiah 9:6</cite>
+            </div>
+            <div class="verse-block">
+              <p>"The virgin will conceive and give birth to a son, and they will call him Immanuel — which means 'God with us.'"</p>
+              <cite>— Matthew 1:23</cite>
+            </div>
+          </div>
+          <div class="card-nav">
+            <button class="primary-nav" onclick="showFinger(2)">Next: His Life &#8594;</button>
+          </div>
+        </div>
+
+        <!-- 2: INDEX — LIFE -->
+        <div class="finger-card" id="card-2">
+          <div class="card-header">
+            <div class="card-number">2</div>
+            <div class="card-titles">
+              <div class="card-finger-name">Index Finger — His Mission</div>
+              <h3 class="card-title">Jesus Lived a Perfect Life</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <p>
+              Jesus walked this earth for about 33 years. He healed the sick, gave sight to the blind, fed thousands, and loved the outcasts. He never sinned — not once. He was fully God and fully human, showing us what it looks like to live in perfect relationship with the Father. He came not to be served, but to serve.
+            </p>
+            <div class="verse-block">
+              <p>"Jesus said to him, 'I am the way, and the truth, and the life. No one comes to the Father except through me.'"</p>
+              <cite>— John 14:6</cite>
+            </div>
+            <div class="verse-block">
+              <p>"The thief comes only to steal and kill and destroy. I came that they may have life and have it abundantly."</p>
+              <cite>— John 10:10</cite>
+            </div>
+          </div>
+          <div class="card-nav">
+            <button onclick="showFinger(1)">&#8592; Birth</button>
+            <button class="primary-nav" onclick="showFinger(3)">Next: His Death &#8594;</button>
+          </div>
+        </div>
+
+        <!-- 3: MIDDLE — DEATH -->
+        <div class="finger-card" id="card-3">
+          <div class="card-header">
+            <div class="card-number">3</div>
+            <div class="card-titles">
+              <div class="card-finger-name">Middle Finger — The Sacrifice</div>
+              <h3 class="card-title">Jesus Died for You</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <p>
+              Here is the heart of the Gospel: we all have sinned and fallen short of God's glory. The penalty for sin is death — eternal separation from God. But Jesus, the only sinless person who ever lived, chose to take our place. He was beaten, mocked, and crucified on a cross. He bore every sin — yours and mine — so that we could be forgiven. This wasn't an accident. This was the plan of a God who would stop at nothing to bring you home.
+            </p>
+            <div class="verse-block">
+              <p>"But God demonstrates his own love for us in this: While we were still sinners, Christ died for us."</p>
+              <cite>— Romans 5:8</cite>
+            </div>
+            <div class="verse-block">
+              <p>"He himself bore our sins in his body on the cross, so that we might die to sins and live for righteousness; by his wounds you have been healed."</p>
+              <cite>— 1 Peter 2:24</cite>
+            </div>
+          </div>
+          <div class="card-nav">
+            <button onclick="showFinger(2)">&#8592; Life</button>
+            <button class="primary-nav" onclick="showFinger(4)">Next: He Is Risen &#8594;</button>
+          </div>
+        </div>
+
+        <!-- 4: RING — RESURRECTION -->
+        <div class="finger-card" id="card-4">
+          <div class="card-header">
+            <div class="card-number">4</div>
+            <div class="card-titles">
+              <div class="card-finger-name">Ring Finger — The Victory</div>
+              <h3 class="card-title">Jesus Rose from the Dead</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <p>
+              The story doesn't end at the cross. Three days later, the tomb was empty. Jesus conquered death and rose again — proving that He is exactly who He said He was: the Son of God. Because He lives, we can have eternal life. Death has been defeated. The grave could not hold Him, and it won't hold those who trust in Him either.
+            </p>
+            <div class="verse-block">
+              <p>"He is not here; he has risen, just as he said!"</p>
+              <cite>— Matthew 28:6</cite>
+            </div>
+            <div class="verse-block">
+              <p>"If you declare with your mouth, 'Jesus is Lord,' and believe in your heart that God raised him from the dead, you will be saved."</p>
+              <cite>— Romans 10:9</cite>
+            </div>
+          </div>
+          <div class="card-nav">
+            <button onclick="showFinger(3)">&#8592; Death</button>
+            <button class="primary-nav" onclick="showFinger(5)">Next: Ascension &#8594;</button>
+          </div>
+        </div>
+
+        <!-- 5: PINKY — ASCENSION -->
+        <div class="finger-card" id="card-5">
+          <div class="card-header">
+            <div class="card-number">5</div>
+            <div class="card-titles">
+              <div class="card-finger-name">Pinky Finger — The Promise</div>
+              <h3 class="card-title">Jesus Ascended & He's Coming Back</h3>
+            </div>
+          </div>
+          <div class="card-body">
+            <p>
+              After appearing to over 500 people, Jesus ascended to heaven where He sits at the right hand of God. But this isn't goodbye — it's a promise. He sent the Holy Spirit to be with us, guide us, comfort us, and empower us. And one day, He is coming back. The King is returning for His people. Until then, He invites you into a relationship with Him — starting right now.
+            </p>
+            <div class="verse-block">
+              <p>"And surely I am with you always, to the very end of the age."</p>
+              <cite>— Matthew 28:20</cite>
+            </div>
+            <div class="verse-block">
+              <p>"In my Father's house are many rooms. If it were not so, would I have told you that I go to prepare a place for you?"</p>
+              <cite>— John 14:2</cite>
+            </div>
+          </div>
+          <div class="card-nav">
+            <button onclick="showFinger(4)">&#8592; Risen</button>
+            <button class="primary-nav" onclick="document.getElementById('salvation').scrollIntoView({behavior:'smooth'})">Give Your Life to Jesus &#8594;</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SALVATION ═══════════ -->
+  <section class="salvation-section" id="salvation">
+    <div class="section-header reveal">
+      <h2>Your Moment with God</h2>
+      <p>If you've read through the 5 fingers and feel something stirring in your heart — that's God calling you. Here's how to respond.</p>
+    </div>
+
+    <div class="salvation-card reveal-scale">
+      <h3>How to Give Your Life to Jesus</h3>
+
+      <div class="salvation-steps stagger-children">
+        <div class="salvation-step reveal-left" style="--i:0;">
+          <div class="step-icon">A</div>
+          <div class="step-content">
+            <h4>Admit</h4>
+            <p>Recognize that you are a sinner and that you need a Savior. None of us are perfect — and that's okay, because Jesus came for people just like us.</p>
+            <em>"For all have sinned and fall short of the glory of God." — Romans 3:23</em>
+          </div>
+        </div>
+        <div class="salvation-step reveal-left" style="--i:1;">
+          <div class="step-icon">B</div>
+          <div class="step-content">
+            <h4>Believe</h4>
+            <p>Believe that Jesus is the Son of God, that He died on the cross for your sins, and that God raised Him from the dead.</p>
+            <em>"For it is by grace you have been saved, through faith." — Ephesians 2:8</em>
+          </div>
+        </div>
+        <div class="salvation-step reveal-left" style="--i:2;">
+          <div class="step-icon">C</div>
+          <div class="step-content">
+            <h4>Confess</h4>
+            <p>Confess with your mouth that Jesus is Lord. Invite Him to be the leader of your life.</p>
+            <em>"If you declare with your mouth, 'Jesus is Lord,' and believe in your heart that God raised him from the dead, you will be saved." — Romans 10:9</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="prayer-box">
+        <h4>&#128591; Pray This Prayer</h4>
+        <p>
+          "Dear Jesus, I know that I am a sinner and I need You. I believe that You are the Son of God, that You died on the cross for my sins, and that You rose from the dead. I confess You as my Lord and Savior. Come into my heart, forgive my sins, and give me new life. I surrender everything to You. Fill me with Your Holy Spirit and help me follow You all the days of my life. Thank You for loving me. In Jesus' name, Amen."
+        </p>
+      </div>
+
+      <button class="pray-btn" onclick="showCelebration()">
+        I Prayed This Prayer &#10024;
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════ NEXT STEPS ═══════════ -->
+  <section class="next-steps-section" id="next-steps">
+    <div class="section-header reveal">
+      <h2>What's Next?</h2>
+      <p>You just made the most important decision of your life. Here's how to grow in your new faith.</p>
+    </div>
+
+    <div class="steps-grid stagger-children">
+      <div class="next-step-card reveal" style="--i:0;">
+        <div class="next-step-icon">&#128214;</div>
+        <h3>Read the Bible</h3>
+        <p>Start with the book of John in the New Testament. It tells the story of Jesus' life and will help you know Him more deeply.</p>
+      </div>
+      <div class="next-step-card reveal" style="--i:1;">
+        <div class="next-step-icon">&#128591;</div>
+        <h3>Pray Daily</h3>
+        <p>Talk to God like you'd talk to a friend. He hears you. Share your heart, your worries, and your praise with Him.</p>
+      </div>
+      <div class="next-step-card reveal" style="--i:2;">
+        <div class="next-step-icon">&#9962;&#65039;</div>
+        <h3>Find a Church</h3>
+        <p>You were never meant to walk alone. Find a Bible-believing church community that can support and help you grow.</p>
+      </div>
+      <div class="next-step-card reveal" style="--i:3;">
+        <div class="next-step-icon">&#128483;&#65039;</div>
+        <h3>Share Your Story</h3>
+        <p>Tell someone about your decision! Use the 5 Finger Gospel to share with a friend. You now carry the greatest news in history.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ QR CODE ═══════════ -->
+  <section class="qr-section" id="share">
+    <div class="section-header reveal">
+      <h2>Share This With Someone</h2>
+      <p>Scan this QR code or share the link to help someone else discover the 5 Finger Gospel.</p>
+    </div>
+    <div class="qr-card reveal-scale">
+      <h3>Scan to Share</h3>
+      <p>Point your phone camera at this code</p>
+      <img id="qr-code-img" alt="QR Code to share this page" />
+      <span class="share-url" id="share-url"></span>
+      <br/>
+      <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <p class="footer-verse">"Go into all the world and preach the gospel to all creation." — Mark 16:15</p>
+    <p>Inspired by the <a href="https://circuitriders.com" target="_blank" rel="noopener">Circuit Riders</a> and the 5 Finger Gospel method.</p>
+    <p style="margin-top:1rem;font-size:0.8rem;opacity:0.4;">Made with love for the Kingdom.</p>
+  </footer>
+
+  <!-- ═══════════ CELEBRATION MODAL ═══════════ -->
+  <div class="celebration-overlay" id="celebration">
+    <div class="celebration-card">
+      <div class="celeb-emoji">&#127881;&#10024;&#127881;</div>
+      <h2>Welcome to the Family!</h2>
+      <p>
+        Heaven is rejoicing right now! You have been made new. Your sins are forgiven. You are a child of God. Nothing in all of creation can separate you from His love.
+      </p>
+      <p class="verse-highlight">
+        "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!"<br/>
+        — 2 Corinthians 5:17
+      </p>
+      <p style="margin-top:1rem;">
+        Scroll down to see your next steps in this incredible journey with Jesus.
+      </p>
+      <button class="close-celebration" onclick="closeCelebration()">Begin My Journey &#8594;</button>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    // ═══════ CURSOR GLOW ═══════
+    const cursorGlow = document.getElementById('cursorGlow');
+    let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      glowX += (mouseX - glowX) * 0.08;
+      glowY += (mouseY - glowY) * 0.08;
+      cursorGlow.style.left = glowX + 'px';
+      cursorGlow.style.top = glowY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // ═══════ HERO LIGHT RAYS ═══════
+    (function() {
+      const raysContainer = document.getElementById('heroRays');
+      for (let i = 0; i < 12; i++) {
+        const ray = document.createElement('div');
+        ray.className = 'ray';
+        ray.style.transform = `rotate(${i * 30}deg)`;
+        ray.style.animationDuration = `${18 + Math.random() * 8}s`;
+        ray.style.opacity = 0.3 + Math.random() * 0.4;
+        raysContainer.appendChild(ray);
+      }
+    })();
+
+    // ═══════ FLOATING PARTICLES ═══════
+    (function() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      const count = 50;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.5 + 0.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.25 + 0.05,
+          pulseSpeed: 0.005 + Math.random() * 0.01,
+          pulsePhase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      let time = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        time += 0.016;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+          if (p.y < -10) p.y = canvas.height + 10;
+          if (p.y > canvas.height + 10) p.y = -10;
+
+          const pulse = Math.sin(time * p.pulseSpeed * 60 + p.pulsePhase) * 0.5 + 0.5;
+          const alpha = p.alpha * (0.5 + pulse * 0.5);
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * (0.8 + pulse * 0.4), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 215, 0, ${alpha})`;
+          ctx.fill();
+
+          // Soft glow
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 215, 0, ${alpha * 0.15})`;
+          ctx.fill();
+        });
+
+        // Draw connections between close particles
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(255, 215, 0, ${0.03 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // ═══════ FINGER CARD LOGIC ═══════
+    let activeFinger = 0;
+    const visited = new Set();
+
+    function showFinger(n) {
+      activeFinger = n;
+      visited.add(n);
+
+      // Update finger buttons
+      document.querySelectorAll('.finger-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.finger) === n);
+      });
+
+      // Update cards
+      document.querySelectorAll('.finger-card').forEach(c => c.classList.remove('active'));
+      const card = document.getElementById('card-' + n);
+      if (card) {
+        card.classList.add('active');
+        setTimeout(() => {
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+      }
+
+      // Update progress
+      const pct = (visited.size / 5) * 100;
+      document.getElementById('progressFill').style.width = pct + '%';
+      const labels = { 1:'Birth', 2:'Life', 3:'Death', 4:'Risen', 5:'Return' };
+      document.getElementById('progressText').textContent =
+        visited.size === 5 ? 'You\'ve heard the full Gospel! Scroll down to respond.' :
+        `${visited.size} of 5 — Currently: ${labels[n]}`;
+
+      // Hide instruction
+      const instr = document.querySelector('.hand-instruction');
+      if (instr) instr.style.display = 'none';
+
+      // Subtle haptic feel
+      if (navigator.vibrate) navigator.vibrate(30);
+    }
+
+    // ═══════ CELEBRATION MODAL ═══════
+    function showCelebration() {
+      document.getElementById('celebration').classList.add('active');
+      launchConfetti();
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
+    }
+
+    function closeCelebration() {
+      document.getElementById('celebration').classList.remove('active');
+      document.getElementById('next-steps').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Click overlay to close
+    document.getElementById('celebration').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeCelebration();
+    });
+
+    // ═══════ CONFETTI ENGINE ═══════
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#FFD700', '#FFC107', '#FFE44D', '#FFFFFF', '#FFF3CD', '#FF6B6B', '#4ECDC4', '#FFB300', '#FF8A65'];
+      const shapes = ['rect', 'circle', 'triangle'];
+      const total = 200;
+
+      for (let i = 0; i < total; i++) {
+        const angle = (Math.random() * Math.PI * 2);
+        const speed = Math.random() * 8 + 4;
+        pieces.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+          y: canvas.height / 2,
+          w: Math.random() * 12 + 4,
+          h: Math.random() * 8 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - Math.random() * 6,
+          rot: Math.random() * 360,
+          rotV: (Math.random() - 0.5) * 15,
+          opacity: 1,
+          gravity: 0.12 + Math.random() * 0.08,
+          drag: 0.98 + Math.random() * 0.01,
+        });
+      }
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          if (p.opacity <= 0) return;
+          alive = true;
+          p.vx *= p.drag;
+          p.vy *= p.drag;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.rotV;
+          if (frame > 80) p.opacity -= 0.008;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          } else if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(0, -p.h / 2);
+            ctx.lineTo(-p.w / 2, p.h / 2);
+            ctx.lineTo(p.w / 2, p.h / 2);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.restore();
+        });
+        frame++;
+        if (alive) requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // ═══════ SCROLL REVEAL OBSERVER ═══════
+    const revealObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .salvation-step').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // ═══════ QR CODE ═══════
+    const currentURL = window.location.href;
+    const qrImg = document.getElementById('qr-code-img');
+    const shareUrlEl = document.getElementById('share-url');
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=C5A000&bgcolor=FFFFFF&data=${encodeURIComponent(currentURL)}`;
+    shareUrlEl.textContent = currentURL;
+
+    function copyLink() {
+      navigator.clipboard.writeText(currentURL).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Link'; }, 2000);
+      });
+    }
+
+    // ═══════ SMOOTH PARALLAX ON HERO ═══════
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero-content');
+      if (hero && scrolled < window.innerHeight) {
+        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+        hero.style.opacity = 1 - scrolled / (window.innerHeight * 0.8);
+      }
+    });
+
+    // ═══════ KEYBOARD NAVIGATION ═══════
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && activeFinger < 5) showFinger(activeFinger + 1);
+      if (e.key === 'ArrowLeft' && activeFinger > 1) showFinger(activeFinger - 1);
+      if (e.key >= '1' && e.key <= '5') showFinger(parseInt(e.key));
+    });
+  </script>
+</body>
+</html>
